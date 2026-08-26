@@ -58,6 +58,10 @@ export function getUserProfile () {
         if (!code) {
           throw new Error('Username is null')
         }
+        // Only allow safe math/numeric expressions to prevent remote code execution (RCE)
+        if (!/^[0-9+\-*/%()., \t\r\n]*$/.test(code)) {
+          throw new Error('Unsafe expression detected')
+        }
         username = eval(code) // eslint-disable-line no-eval
       } catch (err) {
         username = '\\' + username
